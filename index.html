@@ -1,0 +1,90 @@
+<!doctype html><html lang="sv"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glimt – lär dig något nytt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#152e26;font:16px Arial,sans-serif}header,nav,button,footer,aside,b,small,summary{display:flex;align-items:center;justify-content:center;gap:9px}header{height:80px;padding:0 5%;justify-content:space-between;border-bottom:1px solid #e1e5de}b{font: bold 34px Georgia;letter-spacing:-2px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}b svg{width:34px;height:34px;color:#19805e;stroke-width:3}button,summary{background:none;color:inherit;border:none;cursor:pointer;font:bold 15px Arial;border-radius:30px;padding:12px 17px}button:hover,summary:hover{background:#e5ebe3}nav{position:absolute;left:50%;transform:translateX(-50%);gap:20px}nav button{color:#69736c;border-radius:0;height:80px;border-bottom:3px solid transparent}nav .active{color:#116449;border-color:currentColor}details{position:relative}summary,aside button,footer button{border:1px solid #dde3dc;background:white}menu{max-height:75dvh;overflow:auto;position:absolute;right:0;background:white;box-shadow:0 8px 40px #15362620;padding:10px;border-radius:18px;z-index:3;min-width:190px}menu button{width:100%;justify-content:start}main{height:calc(100dvh - 80px);overflow:auto;scroll-snap-type:y mandatory;scrollbar-width:none}section{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:24px 0}article{width:min(590px,94vw);position:relative;background:white;border-radius:26px;box-shadow:0 10px 38px #2438270c,0 1px 5px #24382710}img{width:100%;height:clamp(170px,35vh,345px);object-fit:cover;border-radius:26px 26px 0 0;display:block}small{position:absolute;top:21px;left:23px;background:#ffffffed;border-radius:24px;padding:8px 14px;font-weight:bold}small svg{width:17px;height:17px}div{padding:30px 35px}h1{font: bold clamp(32px,4.5vh,44px)/1.07 Georgia;letter-spacing:-1.6px;margin:0}p{font-size:18px;line-height:1.55;color:#45524d;margin:17px 0 25px}footer{justify-content:end;border-top:1px solid #e7eae5;padding-top:21px}footer button,aside button{width:48px;height:48px;padding:0}footer button:first-child{width:auto;padding:0 21px;margin-right:auto;background:#116449;color:white;border:0}footer button:first-child:hover{background:#084c37}.on{background:#dcf3e7!important;color:#10563f!important}.on svg{fill:currentColor}aside{position:absolute;left:calc(100% + 28px);top:50%;transform:translateY(-50%);flex-direction:column;gap:14px}aside button{box-shadow:0 3px 8px #18352a09}button:disabled{opacity:.42;cursor:default}output{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#17372c;color:white;border-radius:30px;padding:12px 20px;white-space:nowrap}output:empty{display:none}
+@media(max-width:780px){aside{display:none}header{height:64px;padding:0 3%}b{font-size:24px;gap:4px}b svg{width:23px}nav{position:static;transform:none;gap:3px}nav button{padding:6px;height:64px;font-size:14px}nav svg,summary span{display:none}summary{padding:9px}main{height:calc(100dvh - 64px)}div{padding:22px}p{font-size:16px}footer button:first-child{padding:0 13px}section{padding:12px 0}img{height:30dvh}}
+</style>
+<header><b>Glimt</b><nav><button class=active>För dig</button><button>Sparade</button></nav><details><summary><span>Ämnen</span></summary><menu><a href="/logout" style="display:block;padding:14px;color:#116449">Logga ut</a></menu></details></header><main></main><output></output>
+<script>
+const topics=['Rymden','Historia','Geografi','Matematik','Matlagning','Naturfenomen']
+const cards=[
+[5,'Hur uppstår norrsken?','Laddade partiklar från rymden följer jordens magnetfält mot polerna. När de krockar med syre och kväve högt upp i atmosfären får gaserna extra energi. När de avger energin igen ser vi den som ljus.'],
+[4,'Vad behövs för pannkakor?','Till ungefär åtta tunna pannkakor behöver du 2½ dl vetemjöl, ½ tsk salt, 6 dl mjölk och 3 ägg. Vispa mjölet och saltet med hälften av mjölken först så slipper du klumpar. Tillsätt resten och stek i smör.'],
+[3,'Hur fungerar Pythagoras sats?','I en rätvinklig triangel gäller a² + b² = c², där c är den längsta sidan. Om de kortare sidorna är 3 och 4 cm blir summan 9 + 16 = 25. Den längsta sidan är alltså √25 = 5 cm.'],
+[1,'Vilka länder ockuperade Nazityskland?','Under andra världskriget ockuperade Tyskland bland annat Polen, Danmark, Norge, Nederländerna, Belgien, Luxemburg och Frankrike, helt eller delvis. Även delar av Jugoslavien, Grekland, Sovjetunionen och senare Italien hamnade under tysk ockupation.'],
+[0,'Varför lyser månen?','Månen reflekterar solljus. När den rör sig runt jorden ser vi olika mycket av den solbelysta halvan. Det är därför månen ibland ser ut som en skära och ibland som en hel skiva.'],
+[2,'Hur bildas en fjord?','En glaciär kan slipa ut en djup dal med branta sidor. När isen smälter och havet fyller dalen bildas en fjord. Den kan vara flera hundra meter djupare i mitten än vid mynningen.'],
+[5,'Varför är norrsken ofta grönt?','Syreatomer på ungefär 100 till 150 kilometers höjd sänder ofta ut grönt ljus när de får energi från elektroner. Högre upp kan samma grundämne ge ett rött sken.'],
+[4,'Varför ska smeten vila?','Mjölet behöver tid för att suga upp vätskan. Efter ungefär 20 minuter blir pannkakssmeten ofta lite tjockare och jämnare. Rör om före stekningen så att mjölet fördelas igen.'],
+[3,'Hur lång är genvägen?','En rektangulär park är 60 meter bred och 80 meter lång. Går du längs två kanter blir det 140 meter. Med Pythagoras sats får du diagonalen √(60² + 80²) = 100 meter. Du sparar 40 meter.'],
+[1,'När invaderades Norge och Danmark?','Den 9 april 1940 anföll Nazityskland båda länderna. Danmark gav upp samma dag. I Norge fortsatte striderna fram till den 10 juni. En viktig tysk målsättning var att säkra transporten av järnmalm via Narvik.'],
+[0,'Varför ser vi samma sida av månen?','Månen vrider sig ett varv runt sin axel på samma tid som den går ett varv runt jorden, ungefär 27 dygn. Det kallas bunden rotation. Även månens baksida får solljus.'],
+[2,'Vilket berg är högst från jordens mitt?','Chimborazo i Ecuador ligger nära ekvatorn, där jorden buktar ut. Därför ligger toppen ungefär två kilometer längre från jordens centrum än Mount Everests topp. Everest är högst över havet.'],
+[5,'Hur uppstår en regnbåge?','Solljus bryts när det går in i en regndroppe, reflekteras på insidan och bryts igen på vägen ut. Olika färger böjs olika mycket. För att se bågen behöver du ha solen bakom dig.'],
+[4,'Varför får pannkakor bruna fläckar?','När ytan blir tillräckligt varm reagerar bland annat mjölkens socker med aminosyror. Det kallas Maillardreaktionen och ger både färg och nya rostade smaker.'],
+[3,'Varför är en cirkels omkrets π gånger diametern?','Talet π är just förhållandet mellan en cirkels omkrets och dess diameter. Mät runt ett glas som är 10 cm tvärs över. Måttbandet visar ungefär 31,4 cm.'],
+[1,'Vad var D-dagen?','Den 6 juni 1944 landsteg allierade styrkor på fem stränder i Normandie. Landstigningen öppnade en ny front i Västeuropa och blev ett viktigt steg mot befrielsen av Frankrike.'],
+[0,'Hur gammalt är solljuset vi ser?','Ljuset färdas ungefär 300 000 kilometer varje sekund. Från solens yta till jorden är det i genomsnitt 150 miljoner kilometer. Resan tar därför ungefär åtta minuter och tjugo sekunder.'],
+[2,'Varför är Antarktis en öken?','En öken definieras av hur lite nederbörd som faller. I Antarktis inre faller mycket lite snö varje år. Den tjocka isen har byggts upp under mycket lång tid.']]
+const profile='glimt-PROFILE_ID-',day=DAY_ID
+cards.push(...DAILY_CARDS)
+const $=s=>document.querySelector(s),main=$('main'),all=cards.map((_,i)=>i)
+const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',mark=icon('M6 3H18V21L12 17L6 21Z'),plus=icon('M5 12H19M12 5V19'),check=icon('M4 12L10 18L20 6'),spark=icon('M10 3Q10 12 2 13Q10 13 10 22Q11 13 19 13Q11 12 10 3ZM19 2V8M16 5H22')
+$('b').insertAdjacentHTML('afterbegin',icon(Array.from({length:12},(_,i)=>{let x=Math.sin(i*Math.PI/6),y=Math.cos(i*Math.PI/6);return 'M'+(12+x*5)+' '+(12+y*5)+'l'+x*5+' '+y*5}).join('')))
+const tabs=document.querySelectorAll('nav button')
+tabs[0].insertAdjacentHTML('afterbegin',spark)
+tabs[1].insertAdjacentHTML('afterbegin',mark)
+$('summary').insertAdjacentHTML('afterbegin',icon('M3 7H7M11 7H21M3 17H13M17 17H21M7 5H11V9H7ZM13 15H17V19H13Z'))
+let saved=JSON.parse(localStorage[profile+'saved']||'[]'),likes=JSON.parse(localStorage[profile+'likes']||'[]'),list=[],mode=-1,timer
+function toast(t){$('output').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('output').textContent='',2100)}
+function go(n){main.children[n]?.scrollIntoView({behavior:'smooth'})}
+function show(m=-1){
+ mode=m
+ tabs.forEach((b,i)=>b.classList.toggle('active',m===-1-i))
+ $('details').open=false
+ $('summary span').textContent=topics[m]||'Ämnen'
+ list=m===-2?[...saved]:all.filter(i=>m<0||cards[i][0]===m)
+ if(m===-1)list.sort((a,b)=>a-b-4*(Number(likes.includes(cards[a][0]))-Number(likes.includes(cards[b][0]))))
+ if(m===-1)list.unshift(...list.splice(list.indexOf(18+day),1))
+ let id=Number(location.hash.slice(1))-1
+ if(m===-1&&all.includes(id))list.unshift(...list.splice(list.indexOf(id),1))
+ main.replaceChildren(...list.map(build))
+ if(!list.length)main.innerHTML='<section>Tryck på bokmärket för att spara ett kort.</section>'
+ main.scrollTop=0
+}
+function build(id,n){
+ let [t,title,body]=cards[id],s=document.createElement('section')
+ s.innerHTML=`<article><img src="${t}.jpg" alt=""><small>${spark}${id===18+day?'Dagens glimt · ':''}${topics[t]}</small><div><h1>${title}</h1><p>${body}</p><footer><button></button><button aria-label="Spara">${mark}</button><button aria-label="Dela">${icon('M12 15V2M7 7L12 2L17 7M5 10H4V21H20V10H19')}</button></footer></div><aside><button aria-label="Föregående" ${n?'':'disabled'}>${icon('M12 20V4M5 11L12 4L19 11')}</button><button aria-label="Nästa" ${n===list.length-1?'disabled':''}>${icon('M12 4V20M5 13L12 20L19 13')}</button></aside></article>`
+ let [more,save,share,up,down]=s.querySelectorAll('button')
+ up.onclick=()=>go(n-1);down.onclick=()=>go(n+1)
+ function refresh(){
+ more.innerHTML=likes.includes(t)?check+' Följer ämnet':plus+' Mer av detta'
+ save.classList.toggle('on',saved.includes(id))
+ save.setAttribute('aria-pressed',saved.includes(id))
+ }
+ refresh()
+ more.onclick=()=>{
+ let on=!likes.includes(t)
+ likes=on?[...likes,t]:likes.filter(x=>x!==t)
+ localStorage[profile+'likes']=JSON.stringify(likes)
+ toast(on?'Mer om '+topics[t].toLowerCase()+' i ditt flöde':'Ämnet har normal prioritet')
+ if(mode===-1&&on){let k=list.findIndex((x,i)=>i>n&&cards[x][0]===t);if(k>n)list.splice(n+1,0,...list.splice(k,1))}
+ for(let i=0;i<list.length;i++)if(i!==n)main.children[i].replaceWith(build(list[i],i))
+ refresh()
+ }
+ save.onclick=()=>{
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[id,...saved]
+ localStorage[profile+'saved']=JSON.stringify(saved)
+ if(mode===-2){show(-2);main.children[Math.min(n,list.length-1)]?.scrollIntoView()}else refresh()
+ toast(saved.includes(id)?'Kortet sparat':'Borttaget från Sparade')
+ }
+ share.onclick=async()=>{let url=location.href.split('#')[0]+'#'+(id+1)
+ try{if(navigator.share)await navigator.share({title,url});else{await navigator.clipboard.writeText(url);toast('Länken kopierad')}}catch(e){if(e.name!=='AbortError')prompt('Kopiera länken',url)}}
+ return s
+}
+tabs.forEach((b,i)=>b.onclick=()=>show(-1-i))
+;['Alla ämnen',...topics].forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>show(i-1);$('menu').append(b)})
+document.onclick=e=>{if(!e.target.closest('details'))$('details').open=false}
+onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)&&!$('details').open){e.preventDefault();let i=[...main.children].findIndex(x=>x.getBoundingClientRect().bottom>innerHeight/2);go(i+(e.key==='ArrowDown'?1:-1))}}
+onhashchange=()=>show()
+show()
+</script></html>
