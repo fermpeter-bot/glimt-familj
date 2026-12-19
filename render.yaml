@@ -3,6 +3,7 @@ services:
     name: glimt-familj
     runtime: node
     plan: free
+    region: frankfurt
     buildCommand: node --check server.mjs
     startCommand: node server.mjs
     healthCheckPath: /health
