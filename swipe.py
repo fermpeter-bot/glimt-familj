@@ -20,6 +20,7 @@ try:
    print(w,dims)
    if os.getenv('MEASURE'):continue
    assert max(dims)<=w
+   assert a.evaluate("Array.from(main.children).every(s=>s.offsetHeight<=main.clientHeight+1)")
    for i in range(11):
     c.send('Input.dispatchTouchEvent',dict(type='touchStart' if not i else 'touchMove',touchPoints=[dict(x=w*.72-i*6,y=h*.8-i*h*.05)]))
     a.wait_for_timeout(24)

@@ -20,3 +20,5 @@ cards.json innehåller 500 aktiva kort. Index används i delningslänkar och bok
 ## Familjefunktioner
 
 Kortets fjärde fält är en fördjupning. Dagens quiz använder fem visade kort, förnyas vid nästa öppning en ny dag enligt svensk tid och sparar svar i webbläsaren. Min feedback i ämnesmenyn låter deltagaren dela sina markeringar via enhetens delningsmeny eller kopiera texten. Inga omdömen skickas automatiskt. Lokal lagring skiljer kodplatser åt men den som har tillgång till webbläsarens lagring kan läsa uppgifterna. Kör även python features.py för interaktionstester.
+
+Kortens femte fält innehåller ett kort svar för quizalternativen. Det tredje fältet är hela svaret (fyra eller fem meningar) och visas också efter varje quizfråga.
