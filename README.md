@@ -16,3 +16,7 @@ cards.json innehåller 500 aktiva kort. Index används i delningslänkar och bok
 - https://www.oscars.org/oscars/ceremonies/2026
 - Historisk illustration av Helsingborg från 1589, Georg Braun, public domain via https://commons.wikimedia.org/wiki/File:Helsingborg_1589_Georg_Braun.jpg
 - Övriga ämnesbilder från Unsplash.
+
+## Familjefunktioner
+
+Kortets fjärde fält är en fördjupning. Dagens quiz använder fem visade kort, förnyas vid nästa öppning en ny dag enligt svensk tid och sparar svar i webbläsaren. Min feedback i ämnesmenyn låter deltagaren dela sina markeringar via enhetens delningsmeny eller kopiera texten. Inga omdömen skickas automatiskt. Lokal lagring skiljer kodplatser åt men den som har tillgång till webbläsarens lagring kan läsa uppgifterna. Kör även python features.py för interaktionstester.

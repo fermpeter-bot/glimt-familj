@@ -8,8 +8,29 @@ menu button{text-align:left}
 menu button:hover,menu button.selected{background:#e2f1e9}
 small{max-width:90%;font-size:13px}
 @media(max-width:480px){small{top:12px;left:12px}h1{font-size:29px}div{padding:18px}img{height:25dvh}footer button:first-child{padding:0 10px;font-size:14px}footer{gap:5px}}
+article p{margin-bottom:8px}
+.tools{padding:0;display:flex;justify-content:space-between;margin-bottom:7px;flex-wrap:wrap}
+.tools button{color:#12654b;padding:11px 2px;font-size:14px}
+.tools .rate{color:#52645b}
+dialog{border:none;border-radius:22px;padding:0;width:min(94vw,560px);color:inherit;max-height:88dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#0b241dcc}
+.close{position:sticky;top:10px;float:right;background:#edf3ee;font-size:23px;width:40px;height:40px;margin:10px}
+#view{padding:32px 26px}
+#view label{display:block;color:#12654b;font-weight:bold;font-size:14px;margin-right:28px}
+h2{font:bold 29px/1.1 Georgia;letter-spacing:-.7px;margin:16px 0 20px}
+h3{margin:18px 0 6px}
+#view p{font-size:16px;margin:10px 0 18px}
+.choice,.action{border:1px solid #d5e0d9;padding:14px;border-radius:15px;display:block;width:100%;margin-top:10px;text-align:left;font:16px/1.4 Arial}
+.action{background:#116449;color:white;text-align:center;font-weight:bold}
+.action:hover{background:#084c37}
+.choice:disabled{opacity:1;color:#58635a}
+.choice[aria-pressed=true],.choice.right{color:#115137;background:#dff4e6}
+.choice.wrong{color:#893925;background:#fce5dc}
+textarea{width:100%;height:28dvh;border:1px solid #cad6ce;border-radius:12px;padding:12px;font:16px/1.55 Arial}
+@media(max-width:385px){nav button{font-size:13px;padding:4px}b{font-size:20px}b svg{width:18px}summary{padding:6px}.tools button{font-size:13px}}
+@media(max-height:760px){article img{height:21dvh}article div{padding:16px}article p{font-size:16px;line-height:1.4}h1{font-size:27px}footer{padding-top:10px}}
 </style>
-<header><b>Glimt</b><nav><button class=active>För dig</button><button>Sparade</button></nav><details><summary><span>Ämnen</span></summary><menu><a href="/logout" style="display:block;padding:14px;color:#116449">Logga ut</a></menu></details></header><main></main><output></output>
+<header><b>Glimt</b><nav><button class=active>För dig</button><button>Sparade</button><button id="quiz" aria-label="Dagens quiz">Quiz</button></nav><details><summary><span>Ämnen</span></summary><menu><button id="report">Min feedback</button><a href="/logout" style="display:block;padding:14px;color:#116449">Logga ut</a></menu></details></header><main></main><output role="status"></output><dialog aria-label="Glimt"><button class="close" aria-label="Stäng">×</button><div id="view"></div></dialog>
 <script>
 const topics=["Rymden", "Världshistoria", "Geografi", "Matematik", "Populärkultur just nu", "Natur och miljö", "Människokroppen", "Psykologi", "Djur", "Svensk historia", "Fysik", "Kemi", "Ekonomi", "Samhälle och politik", "Teknik och AI", "Hem och vardag", "Så fungerar det", "Hälsa och träning", "Konst och kultur", "Musik", "Film och underhållning", "Sport", "Språk och ord", "Religion och mytologi", "Uppfinningar och upptäckter"]
 const cards=CARD_LIBRARY
@@ -18,7 +39,7 @@ const profile='glimt-PROFILE_ID-',day=DAY_ID
 const $=s=>document.querySelector(s),main=$('main'),all=cards.map((_,i)=>i).filter(i=>cards[i])
 const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',mark=icon('M6 3H18V21L12 17L6 21Z'),plus=icon('M5 12H19M12 5V19'),check=icon('M4 12L10 18L20 6'),spark=icon('M10 3Q10 12 2 13Q10 13 10 22Q11 13 19 13Q11 12 10 3ZM19 2V8M16 5H22')
 $('b').insertAdjacentHTML('afterbegin',icon(Array.from({length:12},(_,i)=>{let x=Math.sin(i*Math.PI/6),y=Math.cos(i*Math.PI/6);return 'M'+(12+x*5)+' '+(12+y*5)+'l'+x*5+' '+y*5}).join('')))
-const tabs=document.querySelectorAll('nav button')
+const tabs=document.querySelectorAll('nav button:not(#quiz)')
 tabs[0].insertAdjacentHTML('afterbegin',spark)
 tabs[1].insertAdjacentHTML('afterbegin',mark)
 $('summary').insertAdjacentHTML('afterbegin',icon('M3 7H7M11 7H21M3 17H13M17 17H21M7 5H11V9H7ZM13 15H17V19H13Z'))
@@ -77,8 +98,10 @@ function build(id,n){
  const chart=t===4&&id<58
  const source=t===4?(chart?'https://sverigetopplistan.se/chart/41?dspy=2026&dspp=51':'https://www.oscars.org/oscars/ceremonies/2026'):''
  const credit=chart?'Sverigetopplistan · vecka 51, 2026':'Oscarsgalan · 2026'
- s.innerHTML=`<article><img loading="lazy" src="${t}.jpg" alt=""><small>${spark}${id===today?'Dagens glimt · ':''}${topics[t]}</small><div><h1>${title}</h1><p>${body}${source?'<a class="source" href="'+source+'" target="_blank" rel="noopener noreferrer">'+credit+' ↗</a>':''}</p><footer><button></button><button aria-label="Spara">${mark}</button><button aria-label="Dela">${icon('M12 15V2M7 7L12 2L17 7M5 10H4V21H20V10H19')}</button></footer></div><aside><button aria-label="Föregående" ${n?'':'disabled'}>${icon('M12 20V4M5 11L12 4L19 11')}</button><button aria-label="Nästa" ${n===list.length-1?'disabled':''}>${icon('M12 4V20M5 13L12 20L19 13')}</button></aside></article>`
- let [more,save,share,up,down]=s.querySelectorAll('button')
+ s.innerHTML=`<article><img loading="lazy" src="${t}.jpg" alt=""><small>${spark}${id===today?'Dagens glimt · ':''}${topics[t]}</small><div><h1>${title}</h1><p>${body}${source?'<a class="source" href="'+source+'" target="_blank" rel="noopener noreferrer">'+credit+' ↗</a>':''}</p><div class="tools"><button class="deep">Berätta mer ↗</button><button class="rate">${voteNames[votes[id]]||'Ge feedback'}</button></div><footer><button></button><button aria-label="Spara">${mark}</button><button aria-label="Dela">${icon('M12 15V2M7 7L12 2L17 7M5 10H4V21H20V10H19')}</button></footer></div><aside><button aria-label="Föregående" ${n?'':'disabled'}>${icon('M12 20V4M5 11L12 4L19 11')}</button><button aria-label="Nästa" ${n===list.length-1?'disabled':''}>${icon('M12 4V20M5 13L12 20L19 13')}</button></aside></article>`
+ let [more,save,share,up,down]=s.querySelectorAll('footer button,aside button')
+ s.querySelector('.deep').onclick=()=>deeper(id)
+ s.querySelector('.rate').onclick=()=>rate(id)
  up.onclick=()=>go(n-1);down.onclick=()=>go(n+1)
  function refresh(){
  more.innerHTML=likes.includes(t)?check+' Följer ämnet':plus+' Mer av detta'
@@ -123,7 +146,109 @@ tabs.forEach((b,i)=>b.onclick=()=>show(-1-i))
  $('menu').append(b)
 })
 document.onclick=e=>{if(!e.target.closest('details'))$('details').open=false}
-onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)&&!$('details').open){e.preventDefault();let i=[...main.children].findIndex(x=>x.getBoundingClientRect().bottom>innerHeight/2);go(i+(e.key==='ArrowDown'?1:-1))}}
+onkeydown=e=>{if(panel.open)return;if(['ArrowDown','ArrowUp'].includes(e.key)&&!$('details').open){e.preventDefault();let i=[...main.children].findIndex(x=>x.getBoundingClientRect().bottom>innerHeight/2);go(i+(e.key==='ArrowDown'?1:-1))}}
+const panel=$('dialog'), view=$('#view')
+function present(html){
+ $('details').open=false
+ view.innerHTML=html
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+ panel.querySelector('.close').focus({preventScroll:true})
+}
+panel.querySelector('.close').onclick=()=>panel.close()
+panel.onclick=e=>{if(e.target===panel)panel.close()}
+const voteNames=['Intressant','Ointressant','Verkar felaktigt']
+const votes=JSON.parse(localStorage[profile+'votes']||'{}')
+function reflect(id){
+ const btn=main.querySelector('[data-id="'+id+'"] .rate')
+ if(btn)btn.textContent=voteNames[votes[id]]||'Ge feedback'
+}
+function rate(id){
+ present(`<label>Feedback · Kort ${id+1}</label><h2>${cards[id][1]}</h2>
+ ${voteNames.map((name,i)=>`<button class="choice" aria-pressed="${votes[id]===i}">${name} ${votes[id]===i?'✓':''}</button>`).join('')}
+ <p>Ditt val sparas på den här enheten. Tryck igen för att ta bort det. Du väljer själv om du vill dela din feedback.</p>
+ <button class="action" id="summary">Min feedback</button>`)
+ view.querySelectorAll('.choice').forEach((btn,i)=>btn.onclick=()=>{
+  if(votes[id]===i)delete votes[id]
+  else votes[id]=i
+  localStorage[profile+'votes']=JSON.stringify(votes)
+  reflect(id)
+  panel.close()
+  toast(id in votes?'Feedback sparad på enheten':'Feedback borttagen')
+ })
+ $('#summary').onclick=report
+}
+function report(){
+ const ids=Object.keys(votes).filter(i=>cards[i]).sort((a,b)=>votes[b]-votes[a])
+ const msg=ids.map(i=>voteNames[votes[i]]+' · #'+(+i+1)+' '+cards[i][1]).join('\n')
+ present(`<label>Familjetest</label><h2>Min feedback</h2>
+ <p>${ids.length?'Här är det du kan dela. Välj själv mottagare.':'Tryck på Ge feedback på ett kort för att börja. Dina val sparas här på enheten.'}</p>
+ ${ids.length?'<textarea readonly aria-label="Mina omdömen"></textarea><button class="action" id="send">Dela eller kopiera</button>':''}`)
+ if(!ids.length)return
+ $('textarea').value=msg
+ $('#send').onclick=async()=>{
+  try{
+   if(navigator.share)await navigator.share({text:msg,title:'Glimt · Min feedback'})
+   else{await navigator.clipboard.writeText(msg);$('#send').textContent='Kopierat ✓'}
+  }catch(e){if(e.name!=='AbortError'){$('textarea').select();$('#send').textContent='Kopiera den markerade texten'}}
+ }
+}
+function deeper(id){
+ const [t,title,body,extra]=cards[id]
+ present(`<label>${topics[t]}</label><h2>${title}</h2><p>${body}</p><h3>En närmare titt</h3><p>${extra}</p><button class="action">Tillbaka till kortet</button>`)
+ $('#view button').onclick=()=>panel.close()
+}
+function shuffled(arr){
+ for(let i=arr.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[arr[i],arr[j]]=[arr[j],arr[i]]
+ }
+ return arr
+}
+function quiz(){
+ const key=profile+'quiz'
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm'}).format(new Date())
+ let game=JSON.parse(localStorage[key]||'null')
+ if(game?.date!==date){
+  const pool=[...seen].filter(id=>cards[id])
+  if(pool.length<5){
+   present(`<label>Dagens quiz</label><h2>Du har sett ${pool.length} av 5 kort</h2><p>Läs ${5-pool.length} kort till för att låsa upp fem frågor från ditt flöde.</p><button class="action">Fortsätt läsa</button>`)
+   $('#view button').onclick=()=>panel.close()
+   return
+  }
+  const last=game?.rounds.map(r=>r.id)||[]
+  const rounds=shuffled(pool).sort((a,b)=>Number(last.includes(a))-Number(last.includes(b))).slice(0,5).map(id=>{
+   const other=shuffled(byTopic(cards[id][0]).filter(i=>i!==id))
+   return {id,choices:shuffled([id,...other.slice(0,2)])}
+  })
+  game={date,rounds,pos:0}
+ }
+ function draw(){
+  localStorage[key]=JSON.stringify(game)
+  const {rounds,pos}=game
+  if(pos===5){
+   const score=rounds.filter(r=>r.answer===r.id).length
+   present(`<label>Dagens quiz · Klart</label><h2>${score} av 5 rätt</h2><p>Nya frågor i morgon. Tryck på en fråga för att läsa svaret igen.</p>${rounds.map(r=>`<button class="choice">${r.id===r.answer?'✓':'×'} ${cards[r.id][1]}</button>`).join('')}`)
+   view.querySelectorAll('.choice').forEach((b,i)=>b.onclick=()=>{
+    deeper(rounds[i].id)
+    $('#view button').textContent='Tillbaka till resultatet'
+    $('#view button').onclick=draw
+   })
+   return
+  }
+  const r=rounds[pos],done=r.answer!==undefined
+  const meta=cards[r.id][0]===4?(r.id<58?'Sverigetopplistan v. 51, 2026':'Oscarsgalan 2026'):topics[cards[r.id][0]]
+  present(`<label>Fråga ${pos+1} av 5 · ${meta}</label><h2>${cards[r.id][1]}</h2>
+  ${r.choices.map(i=>`<button class="choice ${done?(i===r.id?'right':i===r.answer?'wrong':''):''}" ${done?'disabled':''}>${done&&i===r.id?'✓ Rätt svar · ':done&&i===r.answer?'× Ditt svar · ':''}${cards[i][2]}</button>`).join('')}
+  ${done?`<h3>${r.answer===r.id?'Rätt!':'Inte riktigt'}</h3><p>${cards[r.id][3]}</p><button class="action">${pos===4?'Visa resultat':'Nästa fråga'}</button>`:''}`)
+  if(done)$('.action').onclick=()=>{game.pos++;draw()}
+  else view.querySelectorAll('.choice').forEach((b,i)=>b.onclick=()=>{r.answer=r.choices[i];draw()})
+ }
+ draw()
+}
+$('#quiz').onclick=quiz
+$('#report').onclick=report
+
 onhashchange=()=>show()
 show()
 </script></html>
