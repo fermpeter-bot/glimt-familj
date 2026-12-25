@@ -10,15 +10,9 @@ Starta lokalt med node server.mjs och samma miljövariabler. Använd Node 22 ell
 
 ## Kortbiblioteket
 
-cards.json innehåller 500 aktiva kort. Index används i delningslänkar och bokmärken. Bevara ordningen och lägg till nya kort sist. Null markerar borttagna matkort. Populärkulturkorten 48–57 avser Sverigetopplistan vecka 51 år 2026 och 58–67 Oscarsgalan 2026. Listorna är redaktionella ögonblicksbilder. De uppdateras manuellt.
+cards.json innehåller 500 kort, varav 420 visas i 21 ämnen. Servern filtrerar bort inaktiva ämnen. Bevara index för bokmärken och delade länkar.
 
-- https://sverigetopplistan.se/chart/41?dspy=2026&dspp=51
-- https://www.oscars.org/oscars/ceremonies/2026
 - Historisk illustration av Helsingborg från 1589, Georg Braun, public domain via https://commons.wikimedia.org/wiki/File:Helsingborg_1589_Georg_Braun.jpg
 - Övriga ämnesbilder från Unsplash.
 
-## Familjefunktioner
-
-Kortets fjärde fält är en fördjupning. Dagens quiz använder fem visade kort, förnyas vid nästa öppning en ny dag enligt svensk tid och sparar svar i webbläsaren. Min feedback i ämnesmenyn låter deltagaren dela sina markeringar via enhetens delningsmeny eller kopiera texten. Inga omdömen skickas automatiskt. Lokal lagring skiljer kodplatser åt men den som har tillgång till webbläsarens lagring kan läsa uppgifterna. Kör även python features.py för interaktionstester.
-
-Kortens femte fält innehåller ett kort svar för quizalternativen. Det tredje fältet är hela svaret (fyra eller fem meningar) och visas också efter varje quizfråga.
+Veta mer söker på kortets fråga hos Google i samma flik. Tillbaka återställer kortet och flödet.

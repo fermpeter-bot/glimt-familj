@@ -21,16 +21,25 @@ with sync_playwright() as p:
     a.fill('input',c)
     a.click('button')
     a.wait_for_selector('article')
-    assert a.locator('article').count()==500
+    assert a.locator('article').count()==420
     assert 'Dagens' in a.locator('small').first.inner_text()
+    from urllib.parse import parse_qs,urlsplit
+    a.route('https://www.google.com/**',lambda route:route.fulfill(body="Google",content_type="text/html"))
+    card=a.locator('section').nth(3)
+    title=card.locator('h1').inner_text()
+    card.locator('.search').click()
+    a.wait_for_url('https://www.google.com/**')
+    assert parse_qs(urlsplit(a.url).query)['q']==[title]
+    a.go_back()
+    assert card.locator('h1').inner_text()==title and 0<=card.bounding_box()['y']<150
+    a.locator('nav button').first.click()
     save=a.locator('[aria-label=Spara]').first
     assert save.get_attribute('aria-pressed')=='false'
     save.click()
     a.locator('footer button').first.click()
     a.click('summary')
-    a.click('menu button[data-topic="4"]')
-    assert a.locator('article').count()==20 and a.locator('.source').count()==20
-    a.click('summary')
+    assert a.locator('menu button').count()==22
+    assert not a.locator('[data-topic="0"],[data-topic="4"],[data-topic="7"],[data-topic="17"],#quiz,#report,.rate,.deep').count()
     a.click('menu button[data-topic="9"]')
     assert a.locator('article').count()==23
     a.click('summary')

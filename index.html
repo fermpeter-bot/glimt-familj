@@ -2,7 +2,6 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#152e26;font:16px Arial,sans-serif}header,nav,button,footer,aside,b,small,summary{display:flex;align-items:center;justify-content:center;gap:9px}header{height:80px;padding:0 5%;justify-content:space-between;border-bottom:1px solid #e1e5de}b{font: bold 34px Georgia;letter-spacing:-2px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}b svg{width:34px;height:34px;color:#19805e;stroke-width:3}button,summary{background:none;color:inherit;border:none;cursor:pointer;font:bold 15px Arial;border-radius:30px;padding:12px 17px}button:hover,summary:hover{background:#e5ebe3}nav{position:absolute;left:50%;transform:translateX(-50%);gap:20px}nav button{color:#69736c;border-radius:0;height:80px;border-bottom:3px solid transparent}nav .active{color:#116449;border-color:currentColor}details{position:relative}summary,aside button,footer button{border:1px solid #dde3dc;background:white}menu{max-height:75dvh;overflow:auto;position:absolute;right:0;background:white;box-shadow:0 8px 40px #15362620;padding:10px;border-radius:18px;z-index:3;min-width:190px}menu button{width:100%;justify-content:start}main{height:calc(100dvh - 80px);overflow-x:hidden;overflow-y:auto;touch-action:pan-y pinch-zoom;overscroll-behavior-x:none;scroll-snap-type:y mandatory;scrollbar-width:none}section{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:24px 0}article{width:min(590px,94vw);position:relative;background:white;border-radius:26px;box-shadow:0 10px 38px #2438270c,0 1px 5px #24382710}img{width:100%;height:clamp(170px,35vh,345px);object-fit:cover;border-radius:26px 26px 0 0;display:block}small{position:absolute;top:21px;left:23px;background:#ffffffed;border-radius:24px;padding:8px 14px;font-weight:bold}small svg{width:17px;height:17px}div{padding:30px 35px}h1{font: bold clamp(32px,4.5vh,44px)/1.07 Georgia;letter-spacing:-1.6px;margin:0}p{font-size:18px;line-height:1.55;color:#45524d;margin:17px 0 25px}footer{justify-content:end;border-top:1px solid #e7eae5;padding-top:21px}footer button,aside button{width:48px;height:48px;padding:0}footer button:first-child{width:auto;padding:0 21px;margin-right:auto;background:#116449;color:white;border:0}footer button:first-child:hover{background:#084c37}.on{background:#dcf3e7!important;color:#10563f!important}.on svg{fill:currentColor}aside{position:absolute;left:calc(100% + 28px);top:50%;transform:translateY(-50%);flex-direction:column;gap:14px}aside button{box-shadow:0 3px 8px #18352a09}button:disabled{opacity:.42;cursor:default}output{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#17372c;color:white;border-radius:30px;padding:12px 20px;white-space:nowrap}output:empty{display:none}
 @media(max-width:780px){aside{display:none}header{height:64px;padding:0 3%}b{font-size:24px;gap:4px}b svg{width:23px}nav{position:static;transform:none;gap:3px}nav button{padding:6px;height:64px;font-size:14px}nav svg,summary span{display:none}summary{padding:9px}main{height:calc(100dvh - 64px)}div{padding:22px}p{font-size:16px}footer button:first-child{padding:0 13px}section{padding:12px 0}img{height:30dvh}}
-.source{display:block;color:#12654b;font-size:14px;margin-top:12px}
 menu{width:min(310px,92vw);max-height:72dvh;overscroll-behavior:contain}
 menu button{text-align:left}
 menu button:hover,menu button.selected{background:#e2f1e9}
@@ -11,26 +10,10 @@ small{max-width:90%;font-size:13px}
 article p{margin-bottom:8px}
 .tools{padding:0;display:flex;justify-content:space-between;margin-bottom:7px;flex-wrap:wrap}
 .tools button{color:#12654b;padding:11px 2px;font-size:14px}
-.tools .rate{color:#52645b}
-dialog{border:none;border-radius:22px;padding:0;width:min(94vw,560px);color:inherit;max-height:88dvh;overscroll-behavior:contain}
-dialog::backdrop{background:#0b241dcc}
-.close{position:sticky;top:10px;float:right;background:#edf3ee;font-size:23px;width:40px;height:40px;margin:10px}
-#view{padding:32px 26px}
-#view label{display:block;color:#12654b;font-weight:bold;font-size:14px;margin-right:28px}
-h2{font:bold 29px/1.1 Georgia;letter-spacing:-.7px;margin:16px 0 20px}
-h3{margin:18px 0 6px}
-#view p{font-size:16px;margin:10px 0 18px}
-.choice,.action{border:1px solid #d5e0d9;padding:14px;border-radius:15px;display:block;width:100%;margin-top:10px;text-align:left;font:16px/1.4 Arial}
-.action{background:#116449;color:white;text-align:center;font-weight:bold}
-.action:hover{background:#084c37}
-.choice:disabled{opacity:1;color:#58635a}
-.choice[aria-pressed=true],.choice.right{color:#115137;background:#dff4e6}
-.choice.wrong{color:#893925;background:#fce5dc}
-textarea{width:100%;height:28dvh;border:1px solid #cad6ce;border-radius:12px;padding:12px;font:16px/1.55 Arial}
 @media(max-width:385px){nav button{font-size:13px;padding:4px}b{font-size:20px}b svg{width:18px}summary{padding:6px}.tools button{font-size:13px}}
 @media(max-height:760px){article img{height:21dvh}article div{padding:16px}article p{font-size:16px;line-height:1.4}h1{font-size:27px}footer{padding-top:10px}}
 section{grid-template-columns:minmax(0,1fr)}
-article,dialog,menu{overflow-wrap:anywhere;hyphens:auto}
+article,menu{overflow-wrap:anywhere;hyphens:auto}
 output{max-width:94vw;white-space:normal;text-align:center}
 @media(max-width:780px){
  html,body{overflow-x:clip;overscroll-behavior-x:none}
@@ -73,26 +56,22 @@ article p{text-wrap:pretty}
  article footer button{height:40px}
 }
 </style>
-<header><b>Glimt</b><nav><button class=active>För dig</button><button>Sparade</button><button id="quiz" aria-label="Dagens quiz">Quiz</button></nav><details><summary><span>Ämnen</span></summary><menu><button id="report">Min feedback</button><a href="/logout" style="display:block;padding:14px;color:#116449">Logga ut</a></menu></details></header><main></main><output role="status"></output><dialog aria-label="Glimt"><button class="close" aria-label="Stäng">×</button><div id="view"></div></dialog>
+<header><b>Glimt</b><nav><button class=active>För dig</button><button>Sparade</button></nav><details><summary><span>Ämnen</span></summary><menu><a href="/logout" style="display:block;padding:14px;color:#116449">Logga ut</a></menu></details></header><main></main><output role="status"></output>
 <script>
-const topics=["Rymden", "Världshistoria", "Geografi", "Matematik", "Populärkultur just nu", "Natur och miljö", "Människokroppen", "Psykologi", "Djur", "Svensk historia", "Fysik", "Kemi", "Ekonomi", "Samhälle och politik", "Teknik och AI", "Hem och vardag", "Så fungerar det", "Hälsa och träning", "Konst och kultur", "Musik", "Film och underhållning", "Sport", "Språk och ord", "Religion och mytologi", "Uppfinningar och upptäckter"]
+const topics=[null, "Världshistoria", "Geografi", "Matematik", null, "Natur och miljö", "Människokroppen", null, "Djur", "Svensk historia", "Fysik", "Kemi", "Ekonomi", "Samhälle och politik", "Teknik och AI", "Hem och vardag", "Så fungerar det", null, "Konst och kultur", "Musik", "Film och underhållning", "Sport", "Språk och ord", "Religion och mytologi", "Uppfinningar och upptäckter"]
 const cards=CARD_LIBRARY
 const profile='glimt-PROFILE_ID-',day=DAY_ID
 
 const $=s=>document.querySelector(s),main=$('main'),all=cards.map((_,i)=>i).filter(i=>cards[i])
 const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',mark=icon('M6 3H18V21L12 17L6 21Z'),plus=icon('M5 12H19M12 5V19'),check=icon('M4 12L10 18L20 6'),spark=icon('M10 3Q10 12 2 13Q10 13 10 22Q11 13 19 13Q11 12 10 3ZM19 2V8M16 5H22')
 $('b').insertAdjacentHTML('afterbegin',icon(Array.from({length:12},(_,i)=>{let x=Math.sin(i*Math.PI/6),y=Math.cos(i*Math.PI/6);return 'M'+(12+x*5)+' '+(12+y*5)+'l'+x*5+' '+y*5}).join('')))
-const tabs=document.querySelectorAll('nav button:not(#quiz)')
+const tabs=document.querySelectorAll('nav button')
 tabs[0].insertAdjacentHTML('afterbegin',spark)
 tabs[1].insertAdjacentHTML('afterbegin',mark)
 $('summary').insertAdjacentHTML('afterbegin',icon('M3 7H7M11 7H21M3 17H13M17 17H21M7 5H11V9H7ZM13 15H17V19H13Z'))
 let saved=JSON.parse(localStorage[profile+'saved']||'[]'),likes=JSON.parse(localStorage[profile+'likes']||'[]'),list=[],mode=-1,timer
 saved=saved.filter(i=>cards[i])
-if(!localStorage[profile+'v2']){
- likes=likes.filter(t=>t!==4)
- localStorage[profile+'likes']=JSON.stringify(likes)
- localStorage[profile+'v2']='1'
-}
+likes=likes.filter(t=>topics[t])
 const seen=new Set(JSON.parse(localStorage[profile+'seen']||'[]'))
 // Reduce the image before asking the reader to scroll a tall card.
 const fitCards=new ResizeObserver(entries=>{
@@ -108,24 +87,24 @@ const tracker=new IntersectionObserver(entries=>{
  }
 },{root:main,threshold:0.6})
 const byTopic=t=>all.filter(i=>cards[i][0]===t)
-const order=[9,4,0,7,21,6,14,2,20,11,15,12,8,19,1,16,22,10,13,17,5,24,3,18,23]
-const dailyTopic=order[day%25],dailyPool=byTopic(dailyTopic)
+const order=[9,21,6,14,2,20,11,15,12,8,19,1,16,22,10,13,5,24,3,18,23]
+const dailyTopic=order[day%order.length],dailyPool=byTopic(dailyTopic)
 const today=dailyPool[(day*7+(dailyTopic===9?3:0))%dailyPool.length]
 function feed(){
- const rank=new Map(order.map((t,i)=>[t,(i-day%25+25)%25]))
+ const rank=new Map(order.map((t,i)=>[t,(i-day%order.length+order.length)%order.length]))
  const score=new Map()
  for(const t of order){
   const pool=byTopic(t)
   pool.forEach((id,j)=>{
    const offset=(j-day*3+pool.length*10)%pool.length
-   score.set(id,(seen.has(id)?1000:0)+(offset*25+rank.get(t))/(likes.includes(t)?2:1))
+   score.set(id,(seen.has(id)?1000:0)+(offset*order.length+rank.get(t))/(likes.includes(t)?2:1))
   })
  }
  return all.slice().sort((a,b)=>score.get(a)-score.get(b))
 }
 function toast(t){$('output').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('output').textContent='',2100)}
 function go(n){main.children[n]?.scrollIntoView({behavior:'smooth'})}
-function show(m=-1){
+function show(m=-1,previous){
  mode=m
  document.querySelectorAll('menu button').forEach(b=>b.classList.toggle('selected',Number(b.dataset.topic)===m))
  tabs.forEach((b,i)=>b.classList.toggle('active',m===-1-i))
@@ -136,6 +115,10 @@ function show(m=-1){
  if(m===-1)list.unshift(...list.splice(list.indexOf(today),1))
  let id=Number(location.hash.slice(1))-1
  if(m===-1&&all.includes(id))list.unshift(...list.splice(list.indexOf(id),1))
+ if(previous && m===-1){
+  const kept=new Set(previous.filter(i=>cards[i]))
+  list=[...kept,...list.filter(i=>!kept.has(i))]
+ }
  tracker.disconnect()
  fitCards.disconnect()
  main.replaceChildren(...list.map(build))
@@ -146,14 +129,13 @@ function build(id,n){
  let [t,title,body]=cards[id],s=document.createElement('section')
  s.dataset.id=id
  tracker.observe(s)
- const chart=t===4&&id<58
- const source=t===4?(chart?'https://sverigetopplistan.se/chart/41?dspy=2026&dspp=51':'https://www.oscars.org/oscars/ceremonies/2026'):''
- const credit=chart?'Sverigetopplistan · vecka 51, 2026':'Oscarsgalan · 2026'
- s.innerHTML=`<article><img loading="lazy" src="${t}.jpg" alt=""><small>${spark}${id===today?'Dagens glimt · ':''}${topics[t]}</small><div><h1>${title}</h1><p>${body}${source?'<a class="source" href="'+source+'" target="_blank" rel="noopener noreferrer">'+credit+' ↗</a>':''}</p><div class="tools"><button class="deep">Berätta mer ↗</button><button class="rate">${voteNames[votes[id]]||'Ge feedback'}</button></div><footer><button></button><button aria-label="Spara">${mark}</button><button aria-label="Dela">${icon('M12 15V2M7 7L12 2L17 7M5 10H4V21H20V10H19')}</button></footer></div><aside><button aria-label="Föregående" ${n?'':'disabled'}>${icon('M12 20V4M5 11L12 4L19 11')}</button><button aria-label="Nästa" ${n===list.length-1?'disabled':''}>${icon('M12 4V20M5 13L12 20L19 13')}</button></aside></article>`
+ s.innerHTML=`<article><img loading="lazy" src="${t}.jpg" alt=""><small>${spark}${id===today?'Dagens glimt · ':''}${topics[t]}</small><div><h1>${title}</h1><p>${body}</p><div class="tools"><button class="search">Veta mer</button></div><footer><button></button><button aria-label="Spara">${mark}</button><button aria-label="Dela">${icon('M12 15V2M7 7L12 2L17 7M5 10H4V21H20V10H19')}</button></footer></div><aside><button aria-label="Föregående" ${n?'':'disabled'}>${icon('M12 20V4M5 11L12 4L19 11')}</button><button aria-label="Nästa" ${n===list.length-1?'disabled':''}>${icon('M12 4V20M5 13L12 20L19 13')}</button></aside></article>`
  fitCards.observe(s.querySelector('article>div'))
  let [more,save,share,up,down]=s.querySelectorAll('footer button,aside button')
- s.querySelector('.deep').onclick=()=>deeper(id)
- s.querySelector('.rate').onclick=()=>rate(id)
+ s.querySelector('.search').onclick=()=>{
+  history.replaceState({profile,mode,id,order:mode===-1?list:null},'')
+  location.assign('https://www.google.com/search?q='+encodeURIComponent(title))
+ }
  up.onclick=()=>go(n-1);down.onclick=()=>go(n+1)
  function refresh(){
  more.innerHTML=likes.includes(t)?check+' Följer ämnet':plus+' Mer av detta'
@@ -190,117 +172,20 @@ function build(id,n){
  return s
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(-1-i))
-;[-1,9,4,...order.slice(2).sort((a,b)=>topics[a].localeCompare(topics[b],'sv'))].forEach(i=>{
+;[-1,9,...order.slice(1).sort((a,b)=>topics[a].localeCompare(topics[b],'sv'))].forEach(i=>{
  const b=document.createElement('button')
- b.textContent=topics[i]||'Alla ämnen · 500 kort'
+ b.textContent=topics[i]||`Alla ämnen · ${all.length} kort`
  b.dataset.topic=i
  b.onclick=()=>show(i)
  $('menu').append(b)
 })
 document.onclick=e=>{if(!e.target.closest('details'))$('details').open=false}
-onkeydown=e=>{if(panel.open)return;if(['ArrowDown','ArrowUp'].includes(e.key)&&!$('details').open){e.preventDefault();let i=[...main.children].findIndex(x=>x.getBoundingClientRect().bottom>innerHeight/2);go(i+(e.key==='ArrowDown'?1:-1))}}
-const panel=$('dialog'), view=$('#view')
-function present(html){
- $('details').open=false
- view.innerHTML=html
- if(!panel.open)panel.showModal()
- panel.scrollTop=0
- panel.querySelector('.close').focus({preventScroll:true})
-}
-panel.querySelector('.close').onclick=()=>panel.close()
-panel.onclick=e=>{if(e.target===panel)panel.close()}
-const voteNames=['Intressant','Ointressant','Verkar felaktigt']
-const votes=JSON.parse(localStorage[profile+'votes']||'{}')
-function reflect(id){
- const btn=main.querySelector('[data-id="'+id+'"] .rate')
- if(btn)btn.textContent=voteNames[votes[id]]||'Ge feedback'
-}
-function rate(id){
- present(`<label>Feedback · Kort ${id+1}</label><h2>${cards[id][1]}</h2>
- ${voteNames.map((name,i)=>`<button class="choice" aria-pressed="${votes[id]===i}">${name} ${votes[id]===i?'✓':''}</button>`).join('')}
- <p>Ditt val sparas på den här enheten. Tryck igen för att ta bort det. Du väljer själv om du vill dela din feedback.</p>
- <button class="action" id="summary">Min feedback</button>`)
- view.querySelectorAll('.choice').forEach((btn,i)=>btn.onclick=()=>{
-  if(votes[id]===i)delete votes[id]
-  else votes[id]=i
-  localStorage[profile+'votes']=JSON.stringify(votes)
-  reflect(id)
-  panel.close()
-  toast(id in votes?'Feedback sparad på enheten':'Feedback borttagen')
- })
- $('#summary').onclick=report
-}
-function report(){
- const ids=Object.keys(votes).filter(i=>cards[i]).sort((a,b)=>votes[b]-votes[a])
- const msg=ids.map(i=>voteNames[votes[i]]+' · #'+(+i+1)+' '+cards[i][1]).join('\n')
- present(`<label>Familjetest</label><h2>Min feedback</h2>
- <p>${ids.length?'Här är det du kan dela. Välj själv mottagare.':'Tryck på Ge feedback på ett kort för att börja. Dina val sparas här på enheten.'}</p>
- ${ids.length?'<textarea readonly aria-label="Mina omdömen"></textarea><button class="action" id="send">Dela eller kopiera</button>':''}`)
- if(!ids.length)return
- $('textarea').value=msg
- $('#send').onclick=async()=>{
-  try{
-   if(navigator.share)await navigator.share({text:msg,title:'Glimt · Min feedback'})
-   else{await navigator.clipboard.writeText(msg);$('#send').textContent='Kopierat ✓'}
-  }catch(e){if(e.name!=='AbortError'){$('textarea').select();$('#send').textContent='Kopiera den markerade texten'}}
- }
-}
-function deeper(id){
- const [t,title,body,extra]=cards[id]
- present(`<label>${topics[t]}</label><h2>${title}</h2><p>${body}</p><h3>En närmare titt</h3><p>${extra}</p><button class="action">Tillbaka till kortet</button>`)
- $('#view button').onclick=()=>panel.close()
-}
-function shuffled(arr){
- for(let i=arr.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1))
-  ;[arr[i],arr[j]]=[arr[j],arr[i]]
- }
- return arr
-}
-function quiz(){
- const key=profile+'quiz'
- const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm'}).format(new Date())
- let game=JSON.parse(localStorage[key]||'null')
- if(game?.date!==date){
-  const pool=[...seen].filter(id=>cards[id])
-  if(pool.length<5){
-   present(`<label>Dagens quiz</label><h2>Du har sett ${pool.length} av 5 kort</h2><p>Läs ${5-pool.length} kort till för att låsa upp fem frågor från ditt flöde.</p><button class="action">Fortsätt läsa</button>`)
-   $('#view button').onclick=()=>panel.close()
-   return
-  }
-  const last=game?.rounds.map(r=>r.id)||[]
-  const rounds=shuffled(pool).sort((a,b)=>Number(last.includes(a))-Number(last.includes(b))).slice(0,5).map(id=>{
-   const other=shuffled(byTopic(cards[id][0]).filter(i=>i!==id))
-   return {id,choices:shuffled([id,...other.slice(0,2)])}
-  })
-  game={date,rounds,pos:0}
- }
- function draw(){
-  localStorage[key]=JSON.stringify(game)
-  const {rounds,pos}=game
-  if(pos===5){
-   const score=rounds.filter(r=>r.answer===r.id).length
-   present(`<label>Dagens quiz · Klart</label><h2>${score} av 5 rätt</h2><p>Nya frågor i morgon. Tryck på en fråga för att läsa svaret igen.</p>${rounds.map(r=>`<button class="choice">${r.id===r.answer?'✓':'×'} ${cards[r.id][1]}</button>`).join('')}`)
-   view.querySelectorAll('.choice').forEach((b,i)=>b.onclick=()=>{
-    deeper(rounds[i].id)
-    $('#view button').textContent='Tillbaka till resultatet'
-    $('#view button').onclick=draw
-   })
-   return
-  }
-  const r=rounds[pos],done=r.answer!==undefined
-  const meta=cards[r.id][0]===4?(r.id<58?'Sverigetopplistan v. 51, 2026':'Oscarsgalan 2026'):topics[cards[r.id][0]]
-  present(`<label>Fråga ${pos+1} av 5 · ${meta}</label><h2>${cards[r.id][1]}</h2>
-  ${r.choices.map(i=>`<button class="choice ${done?(i===r.id?'right':i===r.answer?'wrong':''):''}" ${done?'disabled':''}>${done&&i===r.id?'✓ Rätt svar · ':done&&i===r.answer?'× Ditt svar · ':''}${cards[i][4]}</button>`).join('')}
-  ${done?`<h3>${r.answer===r.id?'Rätt!':'Inte riktigt'}</h3><p>${cards[r.id][2]}</p><button class="action">${pos===4?'Visa resultat':'Nästa fråga'}</button>`:''}`)
-  if(done)$('.action').onclick=()=>{game.pos++;draw()}
-  else view.querySelectorAll('.choice').forEach((b,i)=>b.onclick=()=>{r.answer=r.choices[i];draw()})
- }
- draw()
-}
-$('#quiz').onclick=quiz
-$('#report').onclick=report
-
+onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)&&!$('details').open){e.preventDefault();let i=[...main.children].findIndex(x=>x.getBoundingClientRect().bottom>innerHeight/2);go(i+(e.key==='ArrowDown'?1:-1))}}
+history.scrollRestoration='manual'
 onhashchange=()=>show()
-show()
+const back=history.state
+if(back?.profile===profile && all.includes(back.id)){
+ show(back.mode,back.order)
+ main.querySelector('[data-id="'+back.id+'"]')?.scrollIntoView({behavior:'instant'})
+}else show()
 </script></html>

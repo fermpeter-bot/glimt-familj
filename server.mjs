@@ -8,7 +8,9 @@ if(!Number.isFinite(start)||codes.length!==7||new Set(codes).size!==7||codes.som
 const end=start+30*86400000
 const tokens=codes.map(c=>createHash('sha256').update(c).digest('hex'))
 const library=JSON.parse(readFileSync('cards.json','utf8'))
-const page=readFileSync('index.html','utf8').replace('CARD_LIBRARY',JSON.stringify(library))
+// Preserve card IDs for bookmarks and shared links.
+const visible=library.map(c=>c && ![0,4,7,17].includes(c[0]) ? c.slice(0,3) : null)
+const page=readFileSync('index.html','utf8').replace('CARD_LIBRARY',JSON.stringify(visible))
 const login=`<!doctype html><html lang="sv"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glimt</title><style>body{background:#f6f7f2;color:#152e26;display:grid;place-items:center;min-height:90vh;font:17px/1.5 system-ui}form{background:white;border-radius:26px;padding:2rem;width:min(78vw,340px)}h1{font: bold 44px Georgia;margin:0}input,button{box-sizing:border-box;padding:14px;width:100%;border:1px solid #ccd8ce;border-radius:18px;margin:8px 0;font:inherit}button{background:#116449;color:white}</style><form method=post action="/"><h1>Glimt</h1><p>Välkommen till familjetestet! Dina bokmärken och ämnen sparas i den här webbläsaren.</p><label>Din inbjudningskod<input name=code type=password required autocomplete=current-password></label><button>Öppna Glimt</button></form>`
 http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store')
