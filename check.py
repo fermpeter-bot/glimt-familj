@@ -32,7 +32,7 @@ with sync_playwright() as p:
      card.locator('.search').click()
     search=popup.value
     search.wait_for_url('https://www.google.com/search**')
-    assert parse_qs(urlsplit(search.url).query)['q']==[title]
+    assert parse_qs(urlsplit(search.url).query)=={'q':[title],'udm':['50'],'hl':['sv']}
     search.close()
     assert a.url==url and card.locator('h1').inner_text()==title
     a.locator('nav button').first.click()

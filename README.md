@@ -15,4 +15,4 @@ cards.json innehåller 500 kort, varav 420 visas i 21 ämnen. Servern filtrerar 
 - Historisk illustration av Helsingborg från 1589, Georg Braun, public domain via https://commons.wikimedia.org/wiki/File:Helsingborg_1589_Georg_Braun.jpg
 - Övriga ämnesbilder från Unsplash.
 
-Veta mer öppnar en Google-sökning på frågan i en ny flik eller ett nytt fönster. Glimt ligger kvar på samma kort.
+Veta mer öppnar frågan i Googles AI-läge (udm=50, hl=sv) i en ny flik eller ett nytt fönster. Glimt ligger kvar på samma kort.
