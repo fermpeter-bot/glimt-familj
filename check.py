@@ -24,15 +24,20 @@ with sync_playwright() as p:
     assert a.locator('article').count()==420
     assert 'Dagens' in a.locator('small').first.inner_text()
     from urllib.parse import parse_qs,urlsplit
-    a.route('https://www.google.com/**',lambda route:route.fulfill(body="Google",content_type="text/html"))
+    a.route('https://duckduckgo.com/**',lambda route:route.fulfill(body="Google",content_type="text/html"))
     card=a.locator('section').nth(3)
     title=card.locator('h1').inner_text()
     card.locator('.search').click()
-    a.wait_for_url('https://www.google.com/**')
+    a.wait_for_url('https://duckduckgo.com/**')
     assert parse_qs(urlsplit(a.url).query)['q']==[title]
     a.go_back()
     assert card.locator('h1').inner_text()==title and 0<=card.bounding_box()['y']<150
     a.locator('nav button').first.click()
+    a.click('summary')
+    assert a.input_value('#engine')=='duckduckgo'
+    a.select_option('#engine','bing')
+    a.reload()
+    assert a.input_value('#engine')=='bing'
     save=a.locator('[aria-label=Spara]').first
     assert save.get_attribute('aria-pressed')=='false'
     save.click()

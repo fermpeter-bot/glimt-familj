@@ -12,6 +12,12 @@ const library=JSON.parse(readFileSync('cards.json','utf8'))
 const visible=library.map(c=>c && ![0,4,7,17].includes(c[0]) ? c.slice(0,3) : null)
 const page=readFileSync('index.html','utf8').replace('CARD_LIBRARY',JSON.stringify(visible))
 const login=`<!doctype html><html lang="sv"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glimt</title><style>body{background:#f6f7f2;color:#152e26;display:grid;place-items:center;min-height:90vh;font:17px/1.5 system-ui}form{background:white;border-radius:26px;padding:2rem;width:min(78vw,340px)}h1{font: bold 44px Georgia;margin:0}input,button{box-sizing:border-box;padding:14px;width:100%;border:1px solid #ccd8ce;border-radius:18px;margin:8px 0;font:inherit}button{background:#116449;color:white}</style><form method=post action="/"><h1>Glimt</h1><p>Välkommen till familjetestet! Dina bokmärken och ämnen sparas i den här webbläsaren.</p><label>Din inbjudningskod<input name=code type=password required autocomplete=current-password></label><button>Öppna Glimt</button></form>`
+const engines={
+ duckduckgo:['DuckDuckGo','https://duckduckgo.com/?q='],
+ google:['Google','https://www.google.com/search?q='],
+ bing:['Bing','https://www.bing.com/search?q='],
+ startpage:['Startpage','https://www.startpage.com/sp/search?query=']
+}
 http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Robots-Tag','noindex')
@@ -41,13 +47,16 @@ http.createServer(async(req,res)=>{
  if(i<0)return send(401,login)
  // A same-origin navigation keeps the tap inside Glimt. Replace this
  // document so that one Back returns to the saved card.
- const search=req.url.match(/^\/sok\/(\d{1,6})$/)
+ const search=req.url.match(/^\/sok\/(\d{1,6})(?:\/([a-z]+))?$/)
  if(search){
   const card=visible[Number(search[1])]
   if(!card)return send(404,'Kortet saknas')
-  const url='https://www.google.com/search?q='+encodeURIComponent(card[1])
+  const key=search[2]||'duckduckgo'
+  if(!Object.hasOwn(engines,key))return send(404,'Okänd sökmotor')
+  const [name,prefix]=engines[key]
+  const url=prefix+encodeURIComponent(card[1])
   res.setHeader('Referrer-Policy','no-referrer')
-  return send(200,`<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glimt – söker på Google</title><body style="background:#f6f7f2;color:#152e26;font:16px system-ui;text-align:center;padding:15vh 1rem"><p>Söker på Google…</p><a href="${url}">Fortsätt till Google</a><script>location.replace(${JSON.stringify(url)})</script></body></html>`)
+  return send(200,`<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glimt – söker på ${name}</title><body style="background:#f6f7f2;color:#152e26;font:16px system-ui;text-align:center;padding:15vh 1rem"><p>Söker på ${name}…</p><a href="${url}">Fortsätt till ${name}</a><script>location.replace(${JSON.stringify(url)})</script></body></html>`)
  }
  if(req.url==='/')return send(200,page.replace('PROFILE_ID',String(i)).replace('DAY_ID',String(Math.floor((now-start)/86400000))))
  if(/^\/(?:[0-9]|1[0-9]|2[0-4])\.jpg$/.test(req.url)){
