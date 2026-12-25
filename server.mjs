@@ -39,6 +39,16 @@ http.createServer(async(req,res)=>{
  }
  const i=tokens.indexOf(req.headers.cookie?.match(/(?:^|; *)glimt=([^;]+)/)?.[1])
  if(i<0)return send(401,login)
+ // A same-origin navigation keeps the tap inside Glimt. Replace this
+ // document so that one Back returns to the saved card.
+ const search=req.url.match(/^\/sok\/(\d{1,6})$/)
+ if(search){
+  const card=visible[Number(search[1])]
+  if(!card)return send(404,'Kortet saknas')
+  const url='https://www.google.com/search?q='+encodeURIComponent(card[1])
+  res.setHeader('Referrer-Policy','no-referrer')
+  return send(200,`<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glimt – söker på Google</title><body style="background:#f6f7f2;color:#152e26;font:16px system-ui;text-align:center;padding:15vh 1rem"><p>Söker på Google…</p><a href="${url}">Fortsätt till Google</a><script>location.replace(${JSON.stringify(url)})</script></body></html>`)
+ }
  if(req.url==='/')return send(200,page.replace('PROFILE_ID',String(i)).replace('DAY_ID',String(Math.floor((now-start)/86400000))))
  if(/^\/(?:[0-9]|1[0-9]|2[0-4])\.jpg$/.test(req.url)){
   res.setHeader('Cache-Control','private, max-age=3600')

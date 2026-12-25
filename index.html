@@ -134,7 +134,7 @@ function build(id,n){
  let [more,save,share,up,down]=s.querySelectorAll('footer button,aside button')
  s.querySelector('.search').onclick=()=>{
   history.replaceState({profile,mode,id,order:mode===-1?list:null},'')
-  location.assign('https://www.google.com/search?q='+encodeURIComponent(title))
+  location.assign('/sok/'+id)
  }
  up.onclick=()=>go(n-1);down.onclick=()=>go(n+1)
  function refresh(){
