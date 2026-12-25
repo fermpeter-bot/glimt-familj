@@ -15,4 +15,4 @@ cards.json innehåller 500 kort, varav 420 visas i 21 ämnen. Servern filtrerar 
 - Historisk illustration av Helsingborg från 1589, Georg Braun, public domain via https://commons.wikimedia.org/wiki/File:Helsingborg_1589_Georg_Braun.jpg
 - Övriga ämnesbilder från Unsplash.
 
-Veta mer söker på kortets fråga med DuckDuckGo som standard i samma flik. Tillbaka återställer kortet och flödet. Under Ämnen → Sökmotor kan läsaren välja DuckDuckGo, Google, Bing eller Startpage. Valet sparas per profil i webbläsaren.
+Veta mer öppnar en Google-sökning på frågan i en ny flik eller ett nytt fönster. Glimt ligger kvar på samma kort.
