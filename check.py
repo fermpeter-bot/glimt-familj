@@ -10,6 +10,8 @@ with sync_playwright() as p:
   try:
    time.sleep(.4)
    a=b.new_page(viewport=dict(width=390,height=844))
+   browser_id='CriOS/135.0' if day==0 else 'Version/18.0'
+   a.add_init_script("Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 "+browser_id+" Mobile/15E148 Safari/604.1'});Object.defineProperty(navigator,'userAgentData',{value:undefined})")
    a.set_default_timeout(8000)
    a.on('pageerror',lambda e: print(e))
    if day in [30,-1]:
@@ -28,12 +30,20 @@ with sync_playwright() as p:
     a.context.route('https://www.google.com/**',lambda route:route.fulfill(body="Google",content_type="text/html"))
     card=a.locator('section').nth(3)
     title=card.locator('h1').inner_text()
-    with a.expect_popup() as popup:
+    if day==0:
      card.locator('.search').click()
-    search=popup.value
+     search=a
+    else:
+     with a.expect_popup() as popup:
+      card.locator('.search').click()
+     search=popup.value
     search.wait_for_url('https://www.google.com/search**')
     assert parse_qs(urlsplit(search.url).query)['q']==[title]
-    search.close()
+    if search is a:
+     a.go_back()
+     assert 0<=card.bounding_box()['y']<150
+    else:
+     search.close()
     assert a.url==url and card.locator('h1').inner_text()==title
     a.locator('nav button').first.click()
     save=a.locator('[aria-label=Spara]').first
